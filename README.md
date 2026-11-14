@@ -1,129 +1,100 @@
 # Generative Crafting — Website
 
-Statische, zweisprachige (DE/EN) Website für das 3D-Druck-Business
-**Generative Crafting**. Reines HTML/CSS/JS, kein Build-Schritt nötig —
-läuft direkt auf GitHub Pages.
+Statische, deutschsprachige B2B-Website für **Generative Crafting**
+(Architektur-, Produkt- und Präsentationsmodelle). Reines HTML/CSS/JS,
+ausgeliefert direkt über GitHub Pages — kein Server, kein Framework im
+Browser. Ein kleines Node-Build-Skript setzt nur Header/Footer/Nav aus
+gemeinsamen Bausteinen zusammen; das Ergebnis bleibt statisches HTML.
 
 ## Struktur
 
 ```
-index.html          Seite (alle Sektionen: Hero, Portfolio, Prozess, Über mich, Auftragsformular, Kontakt)
-css/style.css        Styles (Dark/Technical-Theme)
-js/i18n.js            Übersetzungstexte (DE/EN)
-js/main.js            Sprachumschalter, mobiles Menü, Formular-Logik
-assets/img/           Bilder, Logo, Favicon
+src/partials/          Gemeinsame Bausteine: head-common, header, footer, scripts
+src/pages/              Seiten-Quellen (vollständiges HTML je Seite, mit <!-- INCLUDE:name --> Markern)
+scripts/build.js        Build-Skript: löst INCLUDE-Marker auf, schreibt die fertigen Seiten an die Wurzel
+
+index.html              GEBAUT aus src/pages/index.html — nicht direkt editieren
+leistungen/             GEBAUT aus src/pages/leistungen/*.html
+projekte/                GEBAUT aus src/pages/projekte/*.html
+ueber-uns/               GEBAUT aus src/pages/ueber-uns/index.html
+kontakt/                 GEBAUT aus src/pages/kontakt/index.html
+impressum/               GEBAUT aus src/pages/impressum/index.html
+impressum.html           Redirect-Seite (alte URL) → /impressum/
+
+css/style.css            Styles (helles Anthrazit/Weiß/Grau-Theme, Dark Mode als Toggle)
+js/main.js                Theme-Toggle, mobiles Menü, aktive Nav-Markierung, Formular-Logik
+assets/img/               Bilder, Logo, Favicon
 ```
 
-## Was du noch anpassen solltest
+## Wichtig: Seiten immer über das Build-Skript ändern
 
-### 1. Logo & Favicon ✅ echtes Logo eingebunden
-Das Logo im Header (`assets/img/logo-icon.png`, freigestellt aus der
-hochgeladenen Originaldatei) passt sich automatisch an den
-Hell/Dunkel-Modus an: Die Grafik ist schwarz auf transparent, im
-Dark-Theme wird sie per CSS `filter: invert(1)` auf `.brand-logo`
-umgekehrt (siehe `css/style.css`). Bei einer neuen Logo-Version
-einfach `assets/img/logo-icon.png` ersetzen — Größe/Zuschnitt möglichst
-ähnlich beibehalten (quadratisch, Motiv zentriert, transparenter
-Hintergrund), sonst ggf. `.brand-logo`-Maße in der CSS anpassen.
+**Nie** die gebauten Dateien (`index.html`, `leistungen/.../index.html` usw.)
+direkt editieren — jeder Build überschreibt sie wieder. Stattdessen die
+passende Datei unter `src/pages/` ändern und danach bauen:
 
-Zusätzlich liegen zwei eigenständige Logo-Dateien für andere Zwecke
-(E-Mail-Signatur, Social Media, Print) bereit:
-`assets/img/logo-mark.svg` (helle Variante, für dunkle Hintergründe) und
-`assets/img/logo-mark-dark.svg` (dunkle Variante, für helle Hintergründe).
-
-Das **Favicon** (Browser-Tab-Icon) ist bereits das echte Logo: aus der
-hochgeladenen Datei freigestellt und in `assets/img/favicon-16.png`,
-`favicon-32.png` und `apple-touch-icon.png` (180×180, für iOS/Homescreen)
-gespeichert. `favicon-256.png` liegt als hochauflösende Master-Version
-für spätere Zwecke (z. B. Social-Media-Profilbild) bereit.
-
-### 2. Portfolio-Fotos
-Die Portfolio-Karten in `index.html` (Abschnitt `#portfolio`) haben
-aktuell farbige Platzhalter-Kacheln mit „Foto folgt“-Badge
-(`.portfolio-thumb`). Ersetze pro Karte:
-
-```html
-<div class="portfolio-thumb thumb-1">
-  <span class="thumb-badge" data-i18n="placeholder.photo">Foto folgt</span>
-</div>
+```bash
+node scripts/build.js
 ```
 
-durch z. B.:
-
-```html
-<div class="portfolio-thumb">
-  <img src="assets/img/projekt-1.jpg" alt="Beschreibung des Projekts">
-</div>
-```
-
-Lege die Bilder unter `assets/img/` ab.
-
-### 3. Auftragsformular (E-Mail-Empfang) ✅ eingerichtet
-Das Formular läuft über [Formspree](https://formspree.io) und ist bereits
-mit einer Formular-ID verknüpft (`action="https://formspree.io/f/mvkozeee"`
-im `<form id="order-form" ...>`-Tag). Anfragen landen direkt im
-verknüpften Formspree-Konto/E-Mail-Postfach.
-
-Falls das Formular je auf einen anderen Dienst umgezogen werden soll
-(z. B. Netlify Forms bei Netlify-Hosting), einfach die `action`-URL im
-`<form>`-Tag anpassen.
-
-### 4. Texte & Eckdaten ergänzen
-Standort, Drucker, Materialien und Social-Media-Link sind bereits in
-`js/i18n.js` und `index.html` eingetragen. Weitere Anpassungen (Preise,
-zusätzliche Prozessdetails o. Ä.) direkt in `js/i18n.js` für **beide**
-Sprachen (`de` und `en`) vornehmen.
-
-Alle anderen Texte (Hero, Über mich, Prozess, Portfolio-Beschreibungen)
-sind frei editierbar — bitte **in beiden Sprachen** (`de` und `en` Objekt)
-konsistent halten.
+Das Skript liest jede Datei aus `src/pages/`, löst `<!-- INCLUDE:name -->`
+gegen die passende Datei aus `src/partials/` auf und schreibt das Ergebnis
+an die in `scripts/build.js` (`PAGE_MAP`) hinterlegte Zielposition. Eine
+neue Seite hinzufügen: Quelldatei unter `src/pages/` anlegen, Eintrag in
+`PAGE_MAP` ergänzen, bauen, in `sitemap.xml` eintragen.
 
 ## Lokal testen
 
-Kein Build nötig. Einfach mit einem lokalen Server öffnen, z. B.:
-
 ```bash
+node scripts/build.js
 python3 -m http.server 8000
 ```
 
-und dann `http://localhost:8000` im Browser öffnen (ein direktes Öffnen der
-`index.html` per Doppelklick funktioniert meist auch, außer für den
-Datei-Upload im Formular in manchen Browsern).
+Dann `http://localhost:8000` im Browser öffnen.
+
+## Formular
+
+Das Kontaktformular (`/kontakt/`) läuft über
+[Formspree](https://formspree.io) (`action="https://formspree.io/f/mvkozeee"`).
+Bekanntes offenes Thema: Formspree hat in der Vergangenheit Anfragen mit
+HTTP 200 bestätigt, ohne sie zuzustellen oder im Dashboard zu loggen
+(Ursache nicht abschließend geklärt). Geplanter Fix: zusätzliche oder
+ersetzende Zustellung über EmailJS, sobald ein EmailJS-Konto eingerichtet
+ist (Service-ID, Template-ID, Public Key erforderlich).
+
+## Rechtlicher Rahmen
+
+Der Gewerbewortlaut (siehe `/impressum/`) beschränkt das Leistungsangebot
+auf Anschauungs- und Präsentationsmodelle — **keine** funktionalen oder
+sicherheitsrelevanten Bauteile. Alle Texte auf der Website müssen sich an
+diesen Rahmen halten (siehe den Hinweistext im Kontaktformular). Vor einer
+Gewerbeerweiterung liegt der Stand vor dieser Einschränkung auf dem Branch
+`backup/vor-gewerbewortlaut-anpassung`, der Stand vor der Mehrseiten-
+Umstellung auf `backup/vor-relaunch-mehrseitig`.
+
+## Bildmaterial
+
+Aktuell existiert nur ein echtes Referenzprojekt mit Fotos
+(`assets/img/portfolio-wandlogo.jpg`, Logo-Wandschild). Die Kacheln für
+„Architekturmodelle“ und „Produkt- & Designmodelle“ zeigen bewusst
+gekennzeichnete Platzhalter („Beispieldarstellung“) statt erfundener
+Projekte. Sobald echte oder als Beispiel gekennzeichnete KI-generierte
+Fotos vorliegen, diese unter `assets/img/` ablegen und die jeweilige
+`.tile-thumb`-Markup in `src/pages/` austauschen (Badge ggf. anpassen oder
+entfernen, falls es sich um ein echtes Projekt handelt).
 
 ## Deployment auf GitHub Pages
 
-1. Repo auf GitHub pushen (Branch z. B. `main`).
-2. Im Repo unter **Settings → Pages**:
-   - Source: „Deploy from a branch“
-   - Branch: `main` (oder den gewünschten Branch), Ordner `/ (root)`
-3. Nach kurzer Zeit ist die Seite unter
-   `https://<dein-github-name>.github.io/<repo-name>/` erreichbar.
-
-Die Datei `.nojekyll` sorgt dafür, dass GitHub Pages die Seite unverändert
-ausliefert (kein Jekyll-Preprocessing).
-
-### Eigene Domain (optional)
-Falls du später eine eigene Domain nutzen willst: In den Pages-Settings
-unter „Custom domain“ eintragen und beim Domain-Anbieter einen CNAME
-(bzw. A-Records auf GitHub Pages IPs) einrichten.
-
-## Sprachumschalter
-
-Der Button oben rechts (`DE`/`EN`) schaltet die komplette Seite um. Die
-gewählte Sprache wird im Browser gespeichert (`localStorage`), sodass
-Besucher beim nächsten Besuch ihre Sprache behalten. Neue Texte immer als
-`data-i18n="schluessel"`-Attribut im HTML markieren und den Schlüssel in
-`js/i18n.js` für **beide** Sprachen ergänzen.
+1. Nach jeder Änderung an `src/`: `node scripts/build.js` ausführen und die
+   **gebauten** Dateien mitcommitten (GitHub Pages baut nichts selbst).
+2. Push auf den konfigurierten Branch.
+3. Custom Domain (`generative-crafting.at`) ist über `CNAME` eingerichtet;
+   `.nojekyll` verhindert Jekyll-Preprocessing.
 
 ## Hell/Dunkel-Modus
 
-Der Mond/Sonne-Button oben rechts schaltet zwischen Hell- und
-Dunkel-Theme um. Beim ersten Besuch wird automatisch die Systemeinstellung
-des Geräts übernommen; sobald jemand manuell umschaltet, wird die Wahl in
-`localStorage` gespeichert und bei künftigen Besuchen beibehalten.
-
-Alle Farben sind als CSS-Variablen in `css/style.css` definiert (`:root`
-für Dark, `:root[data-theme="light"]` für Light). Neue Komponenten sollten
-immer diese Variablen verwenden (`var(--bg)`, `var(--text)`,
-`var(--accent)` usw.) statt fixer Farbwerte, damit sie in beiden Themes
-funktionieren.
+Primäres Theme ist hell (Anthrazit/Weiß/Grau). Der Mond/Sonne-Button
+schaltet auf ein dunkles Alternativ-Theme um; die Wahl wird in
+`localStorage` gespeichert. Alle Farben sind CSS-Variablen in
+`css/style.css` (`:root` = hell, `:root[data-theme="dark"]` = dunkel).
+Neue Komponenten immer `var(--bg)`, `var(--text)`, `var(--accent-2)` usw.
+verwenden, nie feste Farbwerte.

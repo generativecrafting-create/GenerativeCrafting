@@ -5,50 +5,12 @@
   const themeToggle = document.getElementById("theme-toggle");
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
       const next = current === "light" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem(THEME_STORAGE_KEY, next);
     });
   }
-
-  const STORAGE_KEY = "gc-lang";
-  const supported = ["de", "en"];
-  const stored = localStorage.getItem(STORAGE_KEY);
-  let currentLang = supported.includes(stored) ? stored : "de";
-
-  function applyTranslations(lang) {
-    const dict = translations[lang] || translations.de;
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (dict[key] !== undefined) {
-        el.innerHTML = dict[key];
-      }
-    });
-    document.documentElement.lang = lang;
-
-    const current = document.querySelector(".lang-current");
-    const other = document.querySelector(".lang-other");
-    if (current && other) {
-      current.textContent = lang.toUpperCase();
-      other.textContent = lang === "de" ? "EN" : "DE";
-    }
-  }
-
-  function setLang(lang) {
-    currentLang = lang;
-    localStorage.setItem(STORAGE_KEY, lang);
-    applyTranslations(lang);
-  }
-
-  const langToggle = document.getElementById("lang-toggle");
-  if (langToggle) {
-    langToggle.addEventListener("click", () => {
-      setLang(currentLang === "de" ? "en" : "de");
-    });
-  }
-
-  applyTranslations(currentLang);
 
   // Mobile nav toggle
   const navToggle = document.getElementById("nav-toggle");
@@ -66,6 +28,15 @@
     });
   }
 
+  // Highlight the current page in the nav
+  const currentPath = window.location.pathname.replace(/index\.html$/, "");
+  document.querySelectorAll("[data-path]").forEach((link) => {
+    const linkPath = link.getAttribute("data-path");
+    const isHome = linkPath === "/";
+    const matches = isHome ? currentPath === "/" : currentPath.indexOf(linkPath) === 0;
+    if (matches) link.classList.add("active");
+  });
+
   // Footer year
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -75,17 +46,16 @@
   const status = document.getElementById("form-status");
 
   if (form && status) {
+    const messages = {
+      sending: "Wird gesendet…",
+      success: "Danke für Ihre Anfrage! Ich melde mich schnellstmöglich bei Ihnen.",
+      error: "Da ist etwas schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt eine E-Mail."
+    };
+
     form.addEventListener("submit", async (e) => {
       const actionUrl = form.getAttribute("action") || "";
-      if (actionUrl.includes("YOUR_FORM_ID")) {
-        // Formspree not configured yet — let the note explain, don't attempt a request.
-        e.preventDefault();
-        return;
-      }
-
       e.preventDefault();
-      const dict = translations[currentLang] || translations.de;
-      status.textContent = dict["order.form.sending"];
+      status.textContent = messages.sending;
       status.className = "form-status";
 
       try {
@@ -96,15 +66,15 @@
         });
 
         if (response.ok) {
-          status.textContent = dict["order.form.success"];
+          status.textContent = messages.success;
           status.className = "form-status success";
           form.reset();
         } else {
-          status.textContent = dict["order.form.error"];
+          status.textContent = messages.error;
           status.className = "form-status error";
         }
       } catch (err) {
-        status.textContent = dict["order.form.error"];
+        status.textContent = messages.error;
         status.className = "form-status error";
       }
     });

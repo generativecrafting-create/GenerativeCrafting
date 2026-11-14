@@ -3,34 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Konstruktion &amp; 3D-Druck | Generative Crafting</title>
-<meta name="description" content="Generative Crafting konstruiert und fertigt individuelle Anschauungs- und Präsentationsmodelle nach Skizzen, Daten, Maßen oder bestehenden Vorlagen.">
+<title>Architektur-, Produkt- und Präsentationsmodelle | Generative Crafting</title>
+<meta name="description" content="Generative Crafting fertigt individuelle Anschauungs- und Präsentationsmodelle für Unternehmen – von der digitalen Vorlage bis zum physischen Modell. CAD-Modellierung und additive Fertigung aus Niederösterreich.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://generative-crafting.at/">
 <meta property="og:site_name" content="Generative Crafting">
 <meta property="og:locale" content="de_AT">
-<meta property="og:title" content="Generative Crafting — Konstruktion &amp; 3D-Druck">
-<meta property="og:description" content="Konstruktion und additive Fertigung individueller Anschauungs- und Präsentationsmodelle nach Skizzen, Daten, Maßen oder bestehenden Vorlagen.">
+<meta property="og:title" content="Generative Crafting — Ideen werden greifbar">
+<meta property="og:description" content="Individuelle Anschauungs- und Präsentationsmodelle für Unternehmen – von der digitalen Vorlage bis zum physischen Modell.">
 <meta property="og:image" content="https://generative-crafting.at/assets/img/logo-icon.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Generative Crafting — Konstruktion &amp; 3D-Druck">
-<meta name="twitter:description" content="Konstruktion und additive Fertigung individueller Anschauungs- und Präsentationsmodelle nach Skizzen, Daten, Maßen oder bestehenden Vorlagen.">
+<meta name="twitter:title" content="Generative Crafting — Ideen werden greifbar">
+<meta name="twitter:description" content="Individuelle Anschauungs- und Präsentationsmodelle für Unternehmen – von der digitalen Vorlage bis zum physischen Modell.">
 <meta name="twitter:image" content="https://generative-crafting.at/assets/img/logo-icon.png">
 <link rel="canonical" href="https://generative-crafting.at/">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="/css/style.css">
 <script>
   (function () {
     var stored = localStorage.getItem("gc-theme");
-    var theme = stored || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", theme);
   })();
 </script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,7 +47,8 @@
     "addressLocality": "Unterhautzental",
     "addressCountry": "AT"
   },
-  "description": "Konstruktion und additive Fertigung individueller Anschauungs- und Präsentationsmodelle nach Skizzen, Daten, Maßen oder bestehenden Vorlagen.",
+  "areaServed": ["Niederösterreich", "Wien", "Österreich"],
+  "description": "Individuelle Anschauungs- und Präsentationsmodelle für Unternehmen – Architekturmodelle, Produkt- und Designmodelle sowie Präsentationsmodelle, konstruiert mit CAD und additiv gefertigt.",
   "sameAs": ["https://www.instagram.com/generativecrafting/"]
 }
 </script>
@@ -57,18 +59,24 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href="#top" class="brand">
-      <img src="assets/img/logo-icon.png" alt="Generative Crafting Logo" class="brand-logo">
+    <a href="/" class="brand">
+      <img src="/assets/img/logo-icon.png" alt="Generative Crafting Logo" class="brand-logo">
       <span class="brand-name">Generative<br><span class="accent">Crafting</span></span>
     </a>
 
     <nav class="main-nav" id="main-nav">
-      <a href="#services" data-i18n="nav.services">Leistungen</a>
-      <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-      <a href="#process" data-i18n="nav.process">Ablauf</a>
-      <a href="#about" data-i18n="nav.about">Über mich</a>
-      <a href="#order" data-i18n="nav.order">Modell anfragen</a>
-      <a href="#contact" data-i18n="nav.contact">Kontakt</a>
+      <a href="/" data-path="/">Startseite</a>
+      <div class="nav-dropdown">
+        <a href="/leistungen/" data-path="/leistungen/">Leistungen</a>
+        <div class="nav-dropdown-menu">
+          <a href="/leistungen/architekturmodelle/" data-path="/leistungen/architekturmodelle/">Architekturmodelle</a>
+          <a href="/leistungen/produkt-designmodelle/" data-path="/leistungen/produkt-designmodelle/">Produkt- &amp; Designmodelle</a>
+          <a href="/leistungen/praesentationsmodelle/" data-path="/leistungen/praesentationsmodelle/">Präsentationsmodelle</a>
+        </div>
+      </div>
+      <a href="/projekte/" data-path="/projekte/">Projekte</a>
+      <a href="/ueber-uns/" data-path="/ueber-uns/">Über uns</a>
+      <a href="/kontakt/" data-path="/kontakt/">Kontakt</a>
     </nav>
 
     <div class="header-actions">
@@ -76,9 +84,10 @@
         <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
       </button>
-      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Sprache wechseln">
-        <span class="lang-current">DE</span>/<span class="lang-other">EN</span>
-      </button>
+      <a href="/kontakt/" class="btn btn-primary btn-header-cta">
+        <span class="cta-label-full">Projekt anfragen</span>
+        <span class="cta-label-short">Anfragen</span>
+      </a>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span><span></span>
       </button>
@@ -86,21 +95,21 @@
   </div>
 </header>
 
+
 <main id="top">
 
   <!-- HERO -->
   <section class="hero">
     <div class="container hero-inner">
-      <p class="eyebrow" data-i18n="hero.eyebrow">Konstruktion &amp; 3D-Druck</p>
-      <h1 data-i18n="hero.title">Individuelle Modelle.<br>Konstruiert und gefertigt.</h1>
-      <p class="hero-sub" data-i18n="hero.sub">
-        Von der Idee bis zum physischen Modell: Generative Crafting konstruiert und fertigt
-        individuelle Modelle für Anschauungs- und Präsentationszwecke – für Unternehmen und
-        Privatpersonen.
+      <p class="eyebrow">Architektur-, Produkt- &amp; Präsentationsmodelle</p>
+      <h1>Ideen werden greifbar.</h1>
+      <p class="hero-sub">
+        Individuelle Anschauungs- und Präsentationsmodelle für Unternehmen – von der digitalen
+        Vorlage bis zum physischen Modell.
       </p>
       <div class="hero-cta">
-        <a href="#order" class="btn btn-primary" data-i18n="hero.cta_order">Modell anfragen</a>
-        <a href="#portfolio" class="btn btn-outline" data-i18n="hero.cta_portfolio">Portfolio ansehen</a>
+        <a href="/kontakt/" class="btn btn-primary">Projekt anfragen</a>
+        <a href="/leistungen/" class="btn btn-outline">Leistungen entdecken</a>
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -115,139 +124,126 @@
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section id="services" class="section services-section">
+  <!-- ANWENDUNGSBEREICHE -->
+  <section class="section">
     <div class="container">
-      <p class="section-eyebrow" data-i18n="services.eyebrow">Leistungen</p>
-      <h2 data-i18n="services.title">Von der Konstruktion zum physischen Modell</h2>
+      <p class="section-eyebrow">Anwendungsbereiche</p>
+      <h2>Drei Leistungsbereiche, ein Ziel: Ihre Idee greifbar machen</h2>
+      <div class="tiles-grid">
+
+        <a href="/leistungen/architekturmodelle/" class="tile-card">
+          <div class="tile-thumb">
+            <span class="placeholder-badge">Beispieldarstellung</span>
+            <div class="placeholder-fill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V9l8-6 8 6v12M4 21h16M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg>
+            </div>
+          </div>
+          <div class="tile-body">
+            <h3>Architekturmodelle</h3>
+            <p>Maßstabsgetreue Gebäude- und Umgebungsmodelle für Präsentation, Planung und Vertrieb.</p>
+            <span class="tile-link">Mehr erfahren</span>
+          </div>
+        </a>
+
+        <a href="/leistungen/produkt-designmodelle/" class="tile-card">
+          <div class="tile-thumb">
+            <span class="placeholder-badge">Beispieldarstellung</span>
+            <div class="placeholder-fill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z M3 7l9 5 9-5 M12 12v9"/></svg>
+            </div>
+          </div>
+          <div class="tile-body">
+            <h3>Produkt- &amp; Designmodelle</h3>
+            <p>Physische Anschauungsmodelle, um Produktideen und Gestaltungsentwürfe greifbar zu machen.</p>
+            <span class="tile-link">Mehr erfahren</span>
+          </div>
+        </a>
+
+        <a href="/leistungen/praesentationsmodelle/" class="tile-card">
+          <div class="tile-thumb">
+            <img src="/assets/img/portfolio-wandlogo.jpg" alt="Individuell gefertigtes Logo-Wandschild als Präsentationsobjekt">
+          </div>
+          <div class="tile-body">
+            <h3>Präsentationsmodelle</h3>
+            <p>Demonstrationsobjekte für Messen, Vertrieb und Unternehmenspräsentation.</p>
+            <span class="tile-link">Mehr erfahren</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- VOM ENTWURF ZUM MODELL -->
+  <section class="section section-alt">
+    <div class="container">
+      <p class="section-eyebrow">Vom Entwurf zum Modell</p>
+      <h2>Was Generative Crafting für Sie übernimmt</h2>
       <div class="services-grid">
         <div class="service-item">
-          <h3 data-i18n="services.item1.title">Konstruktion</h3>
-          <p data-i18n="services.item1.desc">Individuelle 3D-Modelle nach Skizzen, Maßen, vorhandenen Daten oder konkreten Vorlagen — abgestimmt auf den jeweiligen Anschauungs- oder Präsentationszweck.</p>
+          <h3>Individuelle Modellanforderungen</h3>
+          <p>Jedes Modell wird nach Ihren konkreten Anforderungen umgesetzt – von der ersten Skizze bis zur finalen Geometrie.</p>
         </div>
         <div class="service-item">
-          <h3 data-i18n="services.item2.title">Nachkonstruktion</h3>
-          <p data-i18n="services.item2.desc">Vorhandene Gegenstände werden vermessen und als digitales Modell für Anschauungs- und Präsentationszwecke nachgebildet.</p>
+          <h3>Vorhandene Daten nutzen</h3>
+          <p>Bereits vorhandene 3D-Daten, Zeichnungen oder Pläne werden direkt für die Modellierung weiterverarbeitet.</p>
         </div>
         <div class="service-item">
-          <h3 data-i18n="services.item3.title">3D-Druck</h3>
-          <p data-i18n="services.item3.desc">Digitale Modelle werden im FDM-Verfahren additiv gefertigt und als physische Anschauungs- oder Präsentationsmodelle umgesetzt.</p>
+          <h3>Modellierung für die Fertigung</h3>
+          <p>Digitale Modelle werden so aufbereitet, dass sie präzise und zuverlässig additiv gefertigt werden können.</p>
         </div>
         <div class="service-item">
-          <h3 data-i18n="services.item4.title">Einzelmodelle &amp; Modellserien</h3>
-          <p data-i18n="services.item4.desc">Vom individuell gefertigten Einzelmodell bis zu mehreren identischen Exemplaren für Präsentation, Vergleich oder Demonstration.</p>
+          <h3>Einzelstücke &amp; kleine Serien</h3>
+          <p>Ob ein einzelnes Anschauungsmodell oder mehrere gleiche Exemplare – die Fertigung richtet sich nach Ihrem Bedarf.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- INFO STRIP -->
-  <section class="info-strip">
-    <div class="container info-grid">
-      <div class="info-item">
-        <span class="info-item-title" data-i18n="info.item1_title">Konstruktion → Modell</span>
-        <span class="info-item-desc" data-i18n="info.item1_desc">Vom digitalen Entwurf zum physischen Objekt</span>
-      </div>
-      <div class="info-item">
-        <span class="info-item-title" data-i18n="info.item2_title">Individuell erstellt</span>
-        <span class="info-item-desc" data-i18n="info.item2_desc">Nach Skizze, Maßen, Daten oder Vorlage</span>
-      </div>
-      <div class="info-item">
-        <span class="info-item-title" data-i18n="info.item3_title">Einzelmodell → Modellserie</span>
-        <span class="info-item-desc" data-i18n="info.item3_desc">Flexibel nach Projektbedarf</span>
-      </div>
-      <div class="info-item">
-        <span class="info-item-title" data-i18n="info.item4_title">FDM-Fertigung</span>
-        <span class="info-item-desc" data-i18n="info.item4_desc">bis 350 × 320 × 325 mm</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- PORTFOLIO -->
-  <section id="portfolio" class="section">
+  <!-- PROJEKTE -->
+  <section class="section">
     <div class="container">
-      <p class="section-eyebrow" data-i18n="portfolio.eyebrow">Ausgewählte Arbeiten</p>
-      <h2 data-i18n="portfolio.title">Portfolio</h2>
-      <p class="section-lead" data-i18n="portfolio.lead">
-        Eine Auswahl individuell konstruierter und gefertigter Modelle für Anschauung, Präsentation und Visualisierung.
+      <p class="section-eyebrow">Projekte</p>
+      <h2>Ausgewählte Arbeiten</h2>
+      <p class="section-lead">
+        Ein Einblick in bereits umgesetzte Modelle – welche Aufgabe jeweils dahintersteckt und wie sie
+        gelöst wurde.
       </p>
 
       <div class="portfolio-grid">
-
         <article class="portfolio-card">
-          <div class="portfolio-thumb">
-            <img src="assets/img/portfolio-wandlogo.jpg" alt="Individuell gefertigtes Logo-Wandschild als Präsentationsobjekt, Hexagon-Icon und Schriftzug erhaben auf Holz montiert">
-          </div>
-          <h3 data-i18n="portfolio.item4.title">Logo-Wandschild</h3>
-          <p class="tag-row"><span class="tag" data-i18n="portfolio.item4.tag1">PETG</span><span class="tag" data-i18n="portfolio.item4.tag2">3D-Druck</span><span class="tag" data-i18n="portfolio.item4.tag3">Präsentationsobjekt</span></p>
-          <p data-i18n="portfolio.item4.desc">Individuell gefertigtes Logo-Wandschild als physisches Präsentationsobjekt. Konstruktion, Schriftzug und Geometrie wurden für die additive Fertigung vorbereitet und anschließend mehrfarbig umgesetzt.</p>
+          <a href="/projekte/logo-wandschild/" class="portfolio-thumb">
+            <img src="/assets/img/portfolio-wandlogo.jpg" alt="Individuell gefertigtes Logo-Wandschild als Präsentationsobjekt, Hexagon-Icon und Schriftzug erhaben auf Holz montiert">
+          </a>
+          <h3><a href="/projekte/logo-wandschild/">Logo-Wandschild</a></h3>
+          <p class="tag-row"><span class="tag">PETG</span><span class="tag">3D-Druck</span><span class="tag">Präsentationsobjekt</span></p>
+          <p>Individuell gefertigtes Logo-Wandschild als physisches Präsentationsobjekt für den eigenen Firmensitz.</p>
         </article>
-
       </div>
+
+      <p style="margin-top: 32px;"><a href="/projekte/" class="tile-link">Alle Projekte ansehen</a></p>
     </div>
   </section>
 
-  <!-- PROCESS -->
-  <section id="process" class="section section-alt">
-    <div class="container">
-      <p class="section-eyebrow" data-i18n="process.eyebrow">Ablauf</p>
-      <h2 data-i18n="process.title">So entsteht dein Modell</h2>
-
-      <ol class="process-list">
-        <li>
-          <span class="process-num">01</span>
-          <h3 data-i18n="process.step1.title">Anfrage &amp; Abstimmung</h3>
-          <p data-i18n="process.step1.desc">Du beschreibst dein Vorhaben und übermittelst vorhandene Skizzen, Maße, Bilder oder 3D-Daten.</p>
-        </li>
-        <li>
-          <span class="process-num">02</span>
-          <h3 data-i18n="process.step2.title">Konstruktion &amp; Angebot</h3>
-          <p data-i18n="process.step2.desc">Auf Basis deiner Angaben wird der benötigte Konstruktions- und Fertigungsumfang abgestimmt und ein unverbindliches Angebot erstellt.</p>
-        </li>
-        <li>
-          <span class="process-num">03</span>
-          <h3 data-i18n="process.step3.title">3D-Druck &amp; Prüfung</h3>
-          <p data-i18n="process.step3.desc">Nach deiner Freigabe wird das Modell additiv gefertigt und anschließend geprüft.</p>
-        </li>
-        <li>
-          <span class="process-num">04</span>
-          <h3 data-i18n="process.step4.title">Nachbearbeitung &amp; Versand</h3>
-          <p data-i18n="process.step4.desc">Je nach Projekt erfolgt die vereinbarte Nachbearbeitung. Anschließend wird das fertige Modell versendet oder übergeben.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="section">
+  <!-- ÜBER GENERATIVE CRAFTING -->
+  <section class="section section-alt">
     <div class="container about-grid">
       <div>
-        <p class="section-eyebrow" data-i18n="about.eyebrow">Über mich</p>
-        <h2 data-i18n="about.title">Generative Crafting</h2>
-        <p class="about-tagline" data-i18n="about.tagline">Individuell entwickelt. Präzise gefertigt.</p>
-        <p class="about-credential-name" data-i18n="about.credential_name">Claudio Grenner, B.Eng.</p>
+        <p class="section-eyebrow">Über Generative Crafting</p>
+        <h2>Persönliche Betreuung, technischer Hintergrund</h2>
+        <p class="about-credential-name">Claudio Grenner, B.Eng.</p>
         <ul class="about-tags">
-          <li class="about-tag" data-i18n="about.tag1">Maschinenbau</li>
-          <li class="about-tag" data-i18n="about.tag2">Feinwerkmechanik</li>
-          <li class="about-tag" data-i18n="about.tag3">CAD</li>
-          <li class="about-tag" data-i18n="about.tag4">Additive Fertigung</li>
+          <li class="about-tag">Maschinenbau</li>
+          <li class="about-tag">Feinwerkmechanik</li>
+          <li class="about-tag">CAD</li>
+          <li class="about-tag">Additive Fertigung</li>
         </ul>
-        <p data-i18n="about.p1">
-          Generative Crafting verbindet Erfahrung aus Maschinenbau und Feinwerkmechanik mit
-          moderner Konstruktion und additiver Fertigung. So entstehen individuelle Anschauungs-
-          und Präsentationsmodelle, mit denen Ideen, Formen und technische Konzepte physisch
-          greifbar werden.
+        <p>
+          Generative Crafting verbindet einen Maschinenbau-Hintergrund mit CAD-Kenntnissen und
+          Erfahrung in Feinmechanik und technischer Fertigung. Jedes Projekt wird persönlich
+          betreut – von der ersten Anfrage bis zur Übergabe des fertigen Modells.
         </p>
-        <p data-i18n="about.p2">
-          Von der ersten Skizze über das digitale Modell bis zum physischen Anschauungsobjekt
-          erfolgt die Umsetzung persönlich und projektbezogen.
-        </p>
-        <ul class="about-facts">
-          <li><strong data-i18n="about.fact1_label">Standort:</strong> <span data-i18n="about.fact1_value">2011 Sierndorf, Österreich</span></li>
-          <li><strong data-i18n="about.fact2_label">Fertigungssystem:</strong> <span data-i18n="about.fact2_value">Bambu Lab H2D · FDM</span></li>
-          <li><strong data-i18n="about.fact4_label">Bauraum:</strong> <span data-i18n="about.fact4_value">350 × 320 × 325 mm</span></li>
-          <li><strong data-i18n="about.fact3_label">Werkstoffe:</strong> <span data-i18n="about.fact3_value">PLA · PETG · ASA · PA-CF</span></li>
-        </ul>
+        <p style="margin-top: 20px;"><a href="/ueber-uns/" class="tile-link">Mehr über Generative Crafting</a></p>
       </div>
       <div class="about-visual" aria-hidden="true">
         <svg viewBox="0 0 300 300" class="about-mesh">
@@ -260,106 +256,50 @@
     </div>
   </section>
 
-  <!-- ORDER FORM -->
-  <section id="order" class="section section-alt">
+  <!-- PROJEKTABLAUF -->
+  <section class="section">
     <div class="container">
-      <p class="section-eyebrow" data-i18n="order.eyebrow">Individuelles Modell</p>
-      <h2 data-i18n="order.title">Modell anfragen</h2>
-      <p class="section-lead" data-i18n="order.lead">
-        Beschreibe dein gewünschtes Modell so genau wie möglich. Du kannst optional
-        Referenzbilder, Skizzen, Maße oder vorhandene 3D-Daten anhängen. Ich melde mich
-        anschließend persönlich mit einer ersten Einschätzung zurück.
-      </p>
+      <p class="section-eyebrow">Projektablauf</p>
+      <h2>So entsteht Ihr Modell</h2>
 
-      <ul class="trust-list">
-        <li data-i18n="order.trust1">Persönliche Projektprüfung</li>
-        <li data-i18n="order.trust2">Konstruktion &amp; Fertigung aus einer Hand</li>
-        <li data-i18n="order.trust3">Klare Kosten vor Fertigungsbeginn</li>
-      </ul>
-
-      <form id="order-form" class="order-form" action="https://formspree.io/f/mvkozeee" method="POST" enctype="multipart/form-data">
-        <div class="form-row">
-          <div class="form-field">
-            <label for="name" data-i18n="order.form.name">Name</label>
-            <input type="text" id="name" name="name" required>
-          </div>
-          <div class="form-field">
-            <label for="email" data-i18n="order.form.email">E-Mail</label>
-            <input type="email" id="email" name="email" required>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-field">
-            <label for="project_type" data-i18n="order.form.type">Projektart</label>
-            <select id="project_type" name="project_type">
-              <option data-i18n="order.form.type_display">Anschauungsmodell</option>
-              <option data-i18n="order.form.type_presentation">Präsentationsmodell</option>
-              <option data-i18n="order.form.type_product">Produkt-/Designmodell</option>
-              <option data-i18n="order.form.type_architecture">Architekturmodell</option>
-              <option data-i18n="order.form.type_template">Modell nach Vorlage</option>
-              <option data-i18n="order.form.type_series">Modellserie</option>
-              <option data-i18n="order.form.type_other">Sonstiges</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="budget" data-i18n="order.form.budget">Budget (optional)</label>
-            <select id="budget" name="budget">
-              <option value="" data-i18n="order.form.budget_placeholder">Bitte wählen</option>
-              <option data-i18n="order.form.budget_1">unter 100 €</option>
-              <option data-i18n="order.form.budget_2">100–250 €</option>
-              <option data-i18n="order.form.budget_3">250–500 €</option>
-              <option data-i18n="order.form.budget_4">500–1.000 €</option>
-              <option data-i18n="order.form.budget_5">über 1.000 €</option>
-              <option data-i18n="order.form.budget_6">Noch offen</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="description" data-i18n="order.form.description">Projektbeschreibung</label>
-          <textarea id="description" name="description" rows="5" required></textarea>
-        </div>
-
-        <div class="form-field">
-          <label for="attachment" data-i18n="order.form.attachment">Referenzbild / Modelldatei (optional)</label>
-          <input type="file" id="attachment" name="attachment">
-        </div>
-
-        <p class="form-scope-note" data-i18n="order.form.scope_note">
-          Generative Crafting fertigt Modelle für Anschauungs- und Präsentationszwecke. Bauteile
-          für den funktionalen oder sicherheitsrelevanten Einsatz sind nicht Bestandteil des
-          angebotenen Leistungsumfangs.
-        </p>
-
-        <button type="submit" class="btn btn-primary" data-i18n="order.form.submit">Anfrage senden</button>
-
-        <p id="form-status" class="form-status" role="status"></p>
-        <p class="form-note" data-i18n="order.form.note">
-          Deine Angaben werden ausschließlich zur Bearbeitung deiner Anfrage verwendet.
-        </p>
-      </form>
+      <ol class="process-list">
+        <li>
+          <span class="process-num">01</span>
+          <h3>Anfrage &amp; Projektbeschreibung</h3>
+          <p>Sie schildern Ihr Vorhaben und übermitteln vorhandene Unterlagen, Skizzen oder Daten.</p>
+        </li>
+        <li>
+          <span class="process-num">02</span>
+          <h3>Abstimmung der Anforderungen</h3>
+          <p>Gemeinsam klären wir Modelltyp, Maßstab, Material und gewünschten Detailgrad.</p>
+        </li>
+        <li>
+          <span class="process-num">03</span>
+          <h3>Individuelles Angebot</h3>
+          <p>Sie erhalten ein unverbindliches Angebot, abgestimmt auf Ihr konkretes Projekt.</p>
+        </li>
+        <li>
+          <span class="process-num">04</span>
+          <h3>Modellaufbereitung &amp; Fertigung</h3>
+          <p>Nach Ihrer Freigabe wird das digitale Modell aufbereitet und additiv gefertigt.</p>
+        </li>
+        <li>
+          <span class="process-num">05</span>
+          <h3>Übergabe des fertigen Modells</h3>
+          <p>Das fertige Modell wird geprüft und anschließend versendet oder persönlich übergeben.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="section">
-    <div class="container contact-inner">
-      <div>
-        <p class="section-eyebrow" data-i18n="contact.eyebrow">Kontakt</p>
-        <h2 data-i18n="contact.title">Direkt Kontakt aufnehmen</h2>
-        <p data-i18n="contact.lead">Du bist dir nicht sicher, ob dein Vorhaben zum Leistungsumfang passt? Schreib mir kurz, was du umsetzen möchtest.</p>
-        <ul class="contact-list">
-          <li>
-            <span class="contact-label" data-i18n="contact.email_label">E-Mail</span>
-            <a href="mailto:info@generative-crafting.at">info@generative-crafting.at</a>
-          </li>
-          <li>
-            <span class="contact-label" data-i18n="contact.social_label">Social Media</span>
-            <a href="https://www.instagram.com/generativecrafting/" target="_blank" rel="noopener">Instagram: @generativecrafting</a>
-          </li>
-        </ul>
-      </div>
+  <!-- KONTAKT CTA -->
+  <section class="section section-alt">
+    <div class="container" style="text-align: center; max-width: 720px;">
+      <h2>Sie haben eine Idee, einen Entwurf oder bereits fertige CAD-Daten?</h2>
+      <p class="section-lead" style="margin-left: auto; margin-right: auto;">
+        Lassen Sie uns daraus ein anschauliches Modell machen.
+      </p>
+      <a href="/kontakt/" class="btn btn-primary">Jetzt Projekt anfragen</a>
     </div>
   </section>
 
@@ -368,13 +308,13 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <span>&copy; <span id="year"></span> Generative Crafting</span>
-    <span class="footer-note" data-i18n="footer.note">Konstruktion &amp; 3D-Druck</span>
-    <a href="impressum.html">Impressum</a>
+    <span class="footer-note">Architektur-, Produkt- und Präsentationsmodelle</span>
+    <a href="/impressum/">Impressum</a>
   </div>
 </footer>
 
-<script src="js/i18n.js"></script>
-<script src="js/main.js"></script>
+<script src="/js/main.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "21bf9e4d04584a7cbdcee13ca0ff6ee0"}'></script><!-- End Cloudflare Web Analytics -->
+
 </body>
 </html>

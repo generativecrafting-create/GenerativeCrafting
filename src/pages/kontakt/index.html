@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projekt anfragen | Generative Crafting</title>
+<meta name="description" content="Projekt anfragen bei Generative Crafting: Architektur-, Produkt- und Präsentationsmodelle. Beschreiben Sie Ihr Vorhaben — persönliche Rückmeldung mit erster Einschätzung.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://generative-crafting.at/kontakt/">
+<meta property="og:site_name" content="Generative Crafting">
+<meta property="og:locale" content="de_AT">
+<meta property="og:title" content="Projekt anfragen | Generative Crafting">
+<meta property="og:description" content="Beschreiben Sie Ihr gewünschtes Modell — persönliche Rückmeldung mit erster Einschätzung.">
+<link rel="canonical" href="https://generative-crafting.at/kontakt/">
+<!-- INCLUDE:head-common -->
+</head>
+<body>
+
+<!-- INCLUDE:header -->
+
+<main id="top">
+
+  <section class="page-header">
+    <div class="container">
+      <p class="section-eyebrow">Individuelles Modell</p>
+      <h1>Projekt anfragen</h1>
+      <p class="section-lead">
+        Beschreiben Sie Ihr gewünschtes Modell so genau wie möglich. Sie können optional
+        Referenzbilder, Skizzen, Maße oder vorhandene 3D-Daten anhängen. Ich melde mich
+        anschließend persönlich mit einer ersten Einschätzung zurück.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container contact-grid">
+      <div>
+        <ul class="trust-list">
+          <li>Persönliche Projektprüfung</li>
+          <li>Konstruktion &amp; Fertigung aus einer Hand</li>
+          <li>Klare Kosten vor Fertigungsbeginn</li>
+        </ul>
+
+        <form id="order-form" class="order-form" action="https://formspree.io/f/mvkozeee" method="POST" enctype="multipart/form-data">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-field">
+              <label for="company">Unternehmen <span class="optional-tag">(optional)</span></label>
+              <input type="text" id="company" name="company">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="email">E-Mail-Adresse</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-field">
+              <label for="phone">Telefonnummer <span class="optional-tag">(optional)</span></label>
+              <input type="tel" id="phone" name="phone">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="model_type">Art des gewünschten Modells</label>
+              <select id="model_type" name="model_type">
+                <option>Architekturmodell</option>
+                <option>Produkt- oder Designmodell</option>
+                <option>Präsentationsmodell</option>
+                <option>Modell nach Vorlage</option>
+                <option>Sonstiges</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="quantity">Gewünschte Stückzahl</label>
+              <input type="text" id="quantity" name="quantity" placeholder="z. B. 1">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="description">Projektbeschreibung</label>
+            <textarea id="description" name="description" rows="5" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="deadline">Gewünschter Fertigstellungstermin <span class="optional-tag">(optional)</span></label>
+              <input type="text" id="deadline" name="deadline" placeholder="z. B. Mitte März">
+            </div>
+            <div class="form-field">
+              <label for="attachment">Skizzen, Bilder, Zeichnungen oder CAD-Dateien <span class="optional-tag">(optional)</span></label>
+              <input type="file" id="attachment" name="attachment">
+            </div>
+          </div>
+
+          <p class="form-scope-note">
+            Generative Crafting fertigt Modelle für Anschauungs- und Präsentationszwecke. Bauteile
+            für den funktionalen oder sicherheitsrelevanten Einsatz sind nicht Bestandteil des
+            angebotenen Leistungsumfangs.
+          </p>
+
+          <button type="submit" class="btn btn-primary">Anfrage senden</button>
+
+          <p id="form-status" class="form-status" role="status"></p>
+          <p class="form-note">
+            Ihre Angaben werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet.
+          </p>
+        </form>
+      </div>
+
+      <div class="contact-side">
+        <h3>Direkt Kontakt aufnehmen</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0 0 20px;">
+          Sie sind sich nicht sicher, ob Ihr Vorhaben zum Leistungsumfang passt? Schreiben Sie mir
+          kurz, was Sie umsetzen möchten.
+        </p>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">E-Mail</span>
+            <a href="mailto:info@generative-crafting.at">info@generative-crafting.at</a>
+          </li>
+          <li>
+            <span class="contact-label">Social Media</span>
+            <a href="https://www.instagram.com/generativecrafting/" target="_blank" rel="noopener">Instagram: @generativecrafting</a>
+          </li>
+          <li>
+            <span class="contact-label">Standort</span>
+            <span>2011 Sierndorf, Österreich</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- INCLUDE:footer -->
+<!-- INCLUDE:scripts -->
+</body>
+</html>
