@@ -73,9 +73,8 @@ Umstellung auf `backup/vor-relaunch-mehrseitig`.
 
 ## Bildmaterial
 
-Aktuell existiert nur ein echtes Referenzprojekt mit Fotos
-(`assets/img/portfolio-wandlogo.jpg`, Logo-Wandschild). Die Kacheln für
-„Architekturmodelle“ und „Produkt- & Designmodelle“ zeigen bewusst
+Aktuell gibt es noch kein Referenzprojekt mit Fotos (das Logo-Wandschild
+wurde im Dezember 2026 entfernt, da es nicht zum Gewerbewortlaut passt). Alle Leistungskacheln zeigen bewusst
 gekennzeichnete Platzhalter („Beispieldarstellung“) statt erfundener
 Projekte. Sobald echte oder als Beispiel gekennzeichnete KI-generierte
 Fotos vorliegen, diese unter `assets/img/` ablegen und die jeweilige

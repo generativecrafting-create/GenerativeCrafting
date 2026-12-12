@@ -22,7 +22,6 @@ const PAGE_MAP = {
   "leistungen/produkt-designmodelle.html": "leistungen/produkt-designmodelle/index.html",
   "leistungen/praesentationsmodelle.html": "leistungen/praesentationsmodelle/index.html",
   "projekte/index.html": "projekte/index.html",
-  "projekte/logo-wandschild.html": "projekte/logo-wandschild/index.html",
   "ueber-uns/index.html": "ueber-uns/index.html",
   "kontakt/index.html": "kontakt/index.html",
   "impressum/index.html": "impressum/index.html"
